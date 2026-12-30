@@ -1,3 +1,6 @@
+import java.util.*;
+import java.util.stream.Collectors;
+
 public class Main {
     public static void main(String[] args) {
         int[] numbers = {3, 8, 12, 5, 7, 20, 1};
@@ -39,5 +42,37 @@ public class Main {
             System.out.print(k + " ");
         }
         System.out.println();
+
+        //Exceptions
+        try {
+            int x = 10 / 0;
+        } catch (ArithmeticException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        } finally {
+            System.out.println("Выполнится всегда");
+        }
+
+        //Collections
+        List<String> list = new ArrayList<>();
+        list.add("a");
+        list.get(0);
+
+        Map<String, Integer> map = new HashMap<>();
+        map.put("one", 1);
+        map.get("one");
+
+        Set<Integer> set = new HashSet<>();
+        set.add(5);
+
+        //Stream API
+        List<String> names = List.of("Анна", "Иван", "Алексей", "Мария", "Андрей");
+
+        List<String> result = names.stream()
+                .filter(n -> n.startsWith("А"))
+                .map(String::toUpperCase)
+                .sorted()
+                .collect(Collectors.toList());
+
+        System.out.println(result);
     }
 }
