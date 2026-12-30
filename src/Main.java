@@ -43,36 +43,33 @@ public class Main {
         }
         System.out.println();
 
-        //Exceptions
-        try {
-            int x = 10 / 0;
-        } catch (ArithmeticException e) {
-            System.out.println("Ошибка: " + e.getMessage());
-        } finally {
-            System.out.println("Выполнится всегда");
+        //Test task
+        List<Person> list = new ArrayList<>();
+
+        list.add(new Person("Alice", 25, "Moscow"));
+        list.add(new Person("Bob", 17, "Moscow"));
+        list.add(new Person("Charlie", 30, "Saint Petersburg"));
+        list.add(new Person("Dave", 20, "Moscow"));
+        list.add(new Person("Eve", 19, "Saint Petersburg"));
+        list.add(new Person("Frank", 16, "Kazan"));
+
+        //Loop for
+        for(Person person : list) {
+            if(person.getAge() > 18 && person.getCity().equals("Moscow")) {
+                System.out.println(person.getName());
+            }
         }
 
-        //Collections
-        List<String> list = new ArrayList<>();
-        list.add("a");
-        list.get(0);
+        //Loop foreach
+        for(Person person : list) {
+            System.out.println(person.getName());
+        }
 
-        Map<String, Integer> map = new HashMap<>();
-        map.put("one", 1);
-        map.get("one");
+        //Stream
+        List<Person> list2 = list.stream().filter(p -> p.getAge() > 18).filter(p -> p.getCity().equals("Moscow")).toList();
 
-        Set<Integer> set = new HashSet<>();
-        set.add(5);
-
-        //Stream API
-        List<String> names = List.of("Анна", "Иван", "Алексей", "Мария", "Андрей");
-
-        List<String> result = names.stream()
-                .filter(n -> n.startsWith("А"))
-                .map(String::toUpperCase)
-                .sorted()
-                .collect(Collectors.toList());
-
-        System.out.println(result);
+        //Тернарный оператор
+        int age = 20;
+        String ageStatus = age >= 18 ? "взрослый" : "несовершеннолетний";
     }
 }
